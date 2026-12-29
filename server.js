@@ -8,12 +8,9 @@ const app = express();
    app.use((req, res, next) => { 
   console.log(new Date().toISOString(), req.method, req.url);
    next(); 
-}); 
-
-let students = [ 
-    { id: 1, name: 'Ayesha', course: 'MCA' }, 
+   ' }, 
     { id: 2, name: 'Fatima', course: 'MSc CS' } 
-];
+ ];
  let nextId = 3; 
  
  // READ all (supports ?course=MCA filter) 
@@ -61,7 +58,13 @@ let students = [
                   if (index === -1) return res.status(404).json({ error: 'Student not found' });
                    const removed = students.splice(index, 1);
                     res.json({ message: 'Deleted', student: removed[0] });
-                 }); 
+                 });
+                 
+                 //Health check route
+                 app.get('/api/health',(req,res) => {
+                    res.json({status: 'OK'});
+                 });
+                 
                  
                  // Unknown routes 
                  app.use((req, res) => {
